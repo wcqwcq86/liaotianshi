@@ -1,0 +1,1047 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+/* 天气背景样式 */
+.weather-bg-normal {
+    background: white;
+    transition: all 0.5s ease;
+}
+
+.weather-bg-clear {
+    /* 晴天：橙色渐变 */
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    transition: all 0.5s ease;
+}
+
+.weather-bg-cloudy {
+    /* 多云：浅蓝色渐变 */
+    background: linear-gradient(135deg, #87CEEB 0%, #B0E0E6 100%);
+    transition: all 0.5s ease;
+}
+
+.weather-bg-overcast {
+    /* 阴天：灰色背景 */
+    background: linear-gradient(135deg, #808080 0%, #A9A9A9 100%);
+    transition: all 0.5s ease;
+}
+
+.weather-bg-rainy {
+    /* 雨天：深蓝色渐变 */
+    background: linear-gradient(135deg, #1E3A5F 0%, #191970 100%);
+    transition: all 0.5s ease;
+}
+
+.weather-bg-snowy {
+    background: linear-gradient(135deg, #ECEFF1 0%, #CFD8DC 100%);
+    transition: all 0.5s ease;
+}
+
+.weather-bg-foggy {
+    background: linear-gradient(135deg, #F5F5F5 0%, #E0E0E0 100%);
+    transition: all 0.5s ease;
+}
+
+.weather-bg-thunderstorm {
+    /* 雷暴：深紫色渐变 */
+    background: linear-gradient(135deg, #2C1810 0%, #4B0082 100%);
+    transition: all 0.5s ease;
+}
+
+/* 天气背景下的聊天内容样式调整 */
+/* 确保在所有天气背景下文本都有良好的可读性 */
+.chat-container.weather-bg-clear .message, 
+.chat-container.weather-bg-cloudy .message, 
+.chat-container.weather-bg-overcast .message, 
+.chat-container.weather-bg-rainy .message, 
+.chat-container.weather-bg-snowy .message, 
+.chat-container.weather-bg-foggy .message, 
+.chat-container.weather-bg-thunderstorm .message {
+    color: #333;
+}
+
+/* 晴天背景下的消息样式 */
+.chat-container.weather-bg-clear .message.user {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.chat-container.weather-bg-clear .message.other {
+    background-color: rgba(245, 245, 245, 0.8);
+}
+
+/* 多云和阴天背景下的消息样式 */
+.chat-container.weather-bg-cloudy .message.user, 
+.chat-container.weather-bg-overcast .message.user {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.chat-container.weather-bg-cloudy .message.other, 
+.chat-container.weather-bg-overcast .message.other {
+    background-color: rgba(245, 245, 245, 0.8);
+}
+
+/* 雨天和雷暴背景下的消息样式 */
+.chat-container.weather-bg-rainy .message.user, 
+.chat-container.weather-bg-thunderstorm .message.user {
+    background-color: rgba(255, 255, 255, 0.85);
+    color: white;
+}
+
+.chat-container.weather-bg-rainy .message.other, 
+.chat-container.weather-bg-thunderstorm .message.other {
+    background-color: rgba(245, 245, 245, 0.85);
+    color: white;
+}
+
+/* 系统消息样式调整 */
+.chat-container.weather-bg-rainy .message.system, 
+.chat-container.weather-bg-thunderstorm .message.system, 
+.chat-container.weather-bg-overcast .message.system {
+    background-color: rgba(255, 255, 255, 0.7);
+    color: white;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2d3436;
+}
+
+/* 登录页面样式 */
+.container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.login-container {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+.login-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #636e72;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f9f9f9;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #6c5ce7;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.error-message {
+    color: #e17055;
+    margin-top: 15px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+/* 聊天室样式 */
+.chat-container {
+    width: 100%;
+    height: 90vh;
+    max-width: 1200px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    display: flex;
+    overflow: hidden;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    width: 280px;
+    background: #f8f9fa;
+    border-right: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2d3436;
+}
+
+.online-count {
+    background: #00b894;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.user-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.user-list .loading {
+    text-align: center;
+    color: #636e72;
+    padding: 20px;
+    font-size: 14px;
+}
+
+.user-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.user-item:hover {
+    background: #e9ecef;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-name {
+    font-weight: 500;
+    color: #2d3436;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+}
+
+.user-status {
+    font-size: 12px;
+    color: #00b894;
+    margin-top: 2px;
+}
+
+.logout-btn {
+    margin: 20px;
+    padding: 12px;
+    background: #ff7675;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #d63031;
+    transform: translateY(-1px);
+}
+
+/* 主聊天区域 */
+.chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+}
+
+.chat-header {
+    padding: 20px 30px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    color: white;
+}
+
+.chat-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.current-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    background: #00b894;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 30px;
+    background: #f8f9fa;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+.message-item {
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.message-avatar {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #fdcb6e, #fd79a8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.message-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.message-username {
+    font-weight: 600;
+    color: #2d3436;
+    font-size: 14px;
+}
+
+.message-time {
+    font-size: 12px;
+    color: #636e72;
+}
+
+.message-content {
+    background: white;
+    padding: 12px 16px;
+    border-radius: 16px;
+    margin-left: 48px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.message-content.own {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    margin-right: 48px;
+}
+
+.own-message {
+    text-align: right;
+}
+
+.own-message .message-header {
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+}
+
+.own-message .message-avatar {
+    margin-right: 0;
+    margin-left: 12px;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+}
+
+.own-message .message-info {
+    flex-direction: row-reverse;
+}
+
+.own-message .message-content {
+    margin-left: 0;
+    margin-right: 48px;
+}
+
+.system-message {
+    text-align: center;
+    color: #636e72;
+    font-size: 14px;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+/* 输入区域 */
+.chat-input-container {
+    padding: 20px 30px;
+    border-top: 1px solid #e9ecef;
+    background: white;
+}
+
+.input-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.toolbar-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #f1f3f4;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toolbar-btn:hover {
+    background: #e0e0e0;
+    transform: scale(1.1);
+}
+
+#message-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 16px;
+    resize: none;
+    outline: none;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+}
+
+#message-input:focus {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.send-btn {
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.send-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+}
+
+.send-btn:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 表情选择器 */
+.emoji-picker {
+    position: absolute;
+    bottom: 100px;
+    right: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    padding: 20px;
+    display: none;
+    z-index: 1000;
+}
+
+.emoji-picker.show {
+    display: block;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 10px;
+}
+
+.emoji-grid span {
+    font-size: 24px;
+    cursor: pointer;
+    text-align: center;
+    padding: 5px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.emoji-grid span:hover {
+    background: #f1f3f4;
+    transform: scale(1.2);
+}
+
+/* 高亮@用户 */
+.at-user {
+    color: #9c27b0;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.at-user:hover {
+    text-decoration: underline;
+}
+
+/* 芙莉莲消息样式 */
+.floren-message {
+    background: linear-gradient(135deg, rgba(156, 39, 176, 0.05), rgba(233, 30, 99, 0.05));
+    border: 1px solid rgba(156, 39, 176, 0.2);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.floren-message::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #9c27b0, #e91e63, #9c27b0);
+    animation: magical-glow 3s ease-in-out infinite;
+}
+
+.floren-badge {
+    font-size: 14px;
+    display: inline-block;
+    animation: sparkle 2s linear infinite;
+}
+
+.floren-message .message-content {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.floren-message:hover .message-content {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.01);
+}
+
+/* 动画效果 */
+@keyframes magical-glow {
+    0%, 100% {
+        opacity: 0.6;
+        background-position: 0% 50%;
+    }
+    50% {
+        opacity: 1;
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* 电影消息样式 - 腾讯视频专用 */
+.movie-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #666;
+    font-size: 14px;
+    word-break: break-all;
+}
+
+.iframe-container {
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.iframe-container:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.iframe-container iframe {
+    border-radius: 6px;
+    width: 100%;
+    height: 315px;
+    display: block;
+}
+
+/* 腾讯视频专用样式 */
+.qq-video-container {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+}
+
+.qq-video-container iframe {
+    border-radius: 6px;
+    width: 100%;
+    height: 400px;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+/* 视频加载状态 */
+.video-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #666;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .qq-video-container iframe {
+        height: 250px;
+    }
+    
+    .movie-title {
+        font-size: 12px;
+    }
+}
+
+/* 优化电影消息在自己发送的消息中的样式 */
+.own-message .iframe-container {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.own-message .movie-title {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 音乐卡片样式 */
+.music-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.music-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.music-cover {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+.music-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-name {
+    font-weight: 600;
+    color: #2d3436;
+    margin-bottom: 5px;
+    font-size: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.music-singer {
+    color: #636e72;
+    margin-bottom: 10px;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.music-audio {
+    width: 100%;
+    outline: none;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+/* 自己的消息中的音乐卡片样式 */
+.own-message .music-card {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.2) 0%, rgba(162, 155, 254, 0.2) 100%);
+}
+
+.own-message .music-name {
+    color: white;
+}
+
+.own-message .music-singer {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 响应式设计 - 音乐卡片 */
+@media (max-width: 768px) {
+    .music-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .music-cover {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .music-name {
+        font-size: 14px;
+    }
+    
+    .music-singer {
+        font-size: 12px;
+    }
+}
+
+/* 新闻列表样式 */
+.news-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+}
+
+.news-list h4 {
+    margin: 0 0 15px 0;
+    color: #2d3436;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.news-item {
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.news-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.news-item:hover {
+    transform: translateX(5px);
+}
+
+.news-link {
+    text-decoration: none;
+    color: #2d3436;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.news-link:hover {
+    color: #6c5ce7;
+}
+
+.news-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.news-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #636e72;
+}
+
+.news-source {
+    font-weight: 500;
+}
+
+.news-time {
+    color: #95a5a6;
+}
+
+.news-hot {
+    color: #e74c3c;
+    font-weight: 600;
+    animation: pulse 2s infinite;
+}
+
+/* 自己的消息中的新闻热度样式 */
+.own-message .news-hot {
+    color: #fd79a8;
+}
+
+.news-empty {
+    text-align: center;
+    color: #636e72;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* 自己的消息中的新闻列表样式 */
+.own-message .news-list h4 {
+    color: white;
+}
+
+.own-message .news-title {
+    color: white;
+}
+
+.own-message .news-meta {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .chat-container {
+        height: 100vh;
+        border-radius: 0;
+    }
+    
+    .sidebar {
+        width: 240px;
+        position: absolute;
+        left: -240px;
+        top: 0;
+        height: 100%;
+        transition: left 0.3s ease;
+        z-index: 100;
+    }
+    
+    .sidebar.show {
+        left: 0;
+    }
+    
+    .chat-header {
+        padding: 15px 20px;
+    }
+    
+    .chat-messages {
+        padding: 15px 20px;
+    }
+    
+    .chat-input-container {
+        padding: 15px 20px;
+    }
+    
+    .login-container {
+        padding: 30px;
+        margin: 20px;
+    }
+    
+    .emoji-picker {
+        right: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .chat-header h2 {
+        font-size: 20px;
+    }
+    
+    .chat-header {
+        padding: 15px;
+    }
+    
+    .message-content {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+    
+    .emoji-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+    
+    .emoji-grid span {
+        font-size: 20px;
+    }
+}

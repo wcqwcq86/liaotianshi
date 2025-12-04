@@ -1,0 +1,4 @@
+flask==3.1.2
+websockets==15.0.1
+requests==2.31.0
+# SQLite已包含在Python标准库中，无需额外安装
